@@ -1,0 +1,30 @@
+---
+
+# - name: Ansible playbook for data services
+#   hosts: docker
+#   become: true
+#   remote_user: ubuntu
+#   roles:
+#     - docker
+#     - docker-services
+
+- name: Ansible playbook for notifications system
+  hosts: web
+  become: true
+  remote_user: ubuntu
+  roles:
+    # - web
+    # - webapp
+    - cloudwatch
+  handlers:
+    - name: Reload app via PM2
+      block:
+        - name: Start app first time
+          shell: pm2 restart /var/www/app/ecosystem.config.js
+          become_user: 'ubuntu'
+    - name: Reload CloudWatch Agent
+      ansible.builtin.shell: >
+        /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+        -a fetch-config -m ec2 -c file:/opt/aws/amazon-cloudwatch-agent/bin/config.json -s
+      args:
+        executable: /bin/bash

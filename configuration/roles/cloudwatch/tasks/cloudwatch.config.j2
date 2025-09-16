@@ -1,0 +1,38 @@
+{
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/www/app/logs/api-gateway-out-0.log",
+            "log_group_class": "STANDARD",
+            "log_group_name": "api-gateway-out.log",
+            "log_stream_name": "{instance_id}",
+            "retention_in_days": 7
+          },
+          {
+            "file_path": "/var/www/app/logs/api-gateway-error-0.log",
+            "log_group_class": "STANDARD",
+            "log_group_name": "api-gateway-error.log",
+            "log_stream_name": "{instance_id}",
+            "retention_in_days": 7
+          },
+           {
+            "file_path": "/var/www/app/logs/notifications-out-1.log",
+            "log_group_class": "STANDARD",
+            "log_group_name": "notifications-out.log",
+            "log_stream_name": "{instance_id}",
+            "retention_in_days": 7
+          },
+          {
+            "file_path": "/var/www/app/logs/notifications-error-1.log",
+            "log_group_class": "STANDARD",
+            "log_group_name": "notifications-error.log",
+            "log_stream_name": "{instance_id}",
+            "retention_in_days": 7
+          }
+        ]
+      }
+    }
+  }
+}

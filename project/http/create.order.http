@@ -1,0 +1,82 @@
+POST http://3.17.139.87/notifications HTTP/1.1
+Accept: application/json
+Content-Type: application/json
+
+
+{
+  "orderId": "ord_1a2b3c4d5e6f",
+  "userId": "usr_987fcdeb6543210a",
+  "customerEmail": "john.doe@email.com",
+  "customerPhone": "+1-555-123-4567",
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "source": "web",
+  "orderNumber": "ORD-2024-001234",
+  "items": [
+    {
+      "productId": "prod_abc123",
+      "productName": "Wireless Bluetooth Headphones",
+      "sku": "WBH-001-BLK",
+      "quantity": 1,
+      "unitPrice": 79.99,
+      "totalPrice": 79.99,
+      "imageUrl": "https://cdn.example.com/products/wireless-headphones.jpg"
+    },
+    {
+      "productId": "prod_def456",
+      "productName": "USB-C Charging Cable",
+      "sku": "CBL-USBC-2M",
+      "quantity": 2,
+      "unitPrice": 12.99,
+      "totalPrice": 25.98,
+      "imageUrl": "https://cdn.example.com/products/usb-c-cable.jpg"
+    },
+    {
+      "productId": "prod_ghi789",
+      "productName": "Phone Case - Clear",
+      "sku": "CASE-CLR-IP14",
+      "quantity": 1,
+      "unitPrice": 24.99,
+      "totalPrice": 24.99,
+      "imageUrl": "https://cdn.example.com/products/phone-case-clear.jpg"
+    }
+  ],
+  "subtotal": 130.96,
+  "tax": 10.48,
+  "shipping": 8.99,
+  "discount": 15.00,
+  "total": 135.43,
+  "currency": "USD",
+  "shippingAddress": {
+    "fullName": "John Doe",
+    "street": "123 Main Street, Apt 4B",
+    "city": "New York",
+    "state": "NY",
+    "postalCode": "10001",
+    "country": "United States",
+    "phone": "+1-555-123-4567"
+  },
+  "billingAddress": {
+    "fullName": "John Doe", 
+    "street": "123 Main Street, Apt 4B",
+    "city": "New York",
+    "state": "NY", 
+    "postalCode": "10001",
+    "country": "United States",
+    "phone": "+1-555-123-4567"
+  },
+  "paymentMethod": "credit_card",
+  "estimatedDelivery": "2024-01-20T17:00:00.000Z",
+  "metadata": {
+    "discountCode": "WELCOME15",
+    "referralSource": "google_ads",
+    "deviceType": "desktop",
+    "browserAgent": "Chrome/120.0.0.0",
+    "ipAddress": "192.168.1.100",
+    "sessionId": "sess_abc123def456",
+    "isGiftOrder": false,
+    "specialInstructions": "Leave package at front door",
+    "loyaltyPointsUsed": 0,
+    "isFirstOrder": true,
+    "marketingConsent": true
+  }
+}

@@ -1,0 +1,25 @@
+---
+
+- name: Make app dir to store docker compose file
+  ansible.builtin.file:
+    path: '/home/ubuntu/app'
+    state: directory
+    mode: '0755'
+
+- name: Copy compose yml file
+  ansible.builtin.copy:
+    src: '{{ compose_file }}'
+    dest: '/home/ubuntu/app'
+    mode: '0644'
+
+- name: Start services with docker compose
+  community.docker.docker_compose_v2:
+    project_src: '/home/ubuntu/app'
+    files:
+      - docker-compose.yml
+    state: present
+    pull: policy
+    build: policy
+    remove_orphans: true
+    wait: true
+    wait_timeout: 120

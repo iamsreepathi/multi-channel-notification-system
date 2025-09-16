@@ -1,0 +1,34 @@
+---
+
+- name: Download CloudWatch Agent (.deb)
+  ansible.builtin.get_url:
+    url: "{{ cw_agent_deb_url }}"
+    dest: "{{ cw_agent_deb_path }}"
+    mode: '0644'
+    force: true
+  register: cw_deb
+
+- name: Install CloudWatch Agent package
+  ansible.builtin.apt:
+    deb: "{{ cw_agent_deb_path }}"
+    state: present
+
+- name: Ensure agent config directory exists
+  ansible.builtin.file:
+    path: "{{ cw_cfg_path | dirname }}"
+    state: directory
+    mode: '0755'
+
+- name: Drop CloudWatch Agent config (JSON)
+  ansible.builtin.template:
+    src: "cloudwatch.config.j2"
+    dest: "{{ cw_cfg_path }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Reload CloudWatch Agent
+
+- name: Enable CloudWatch Agent service
+  ansible.builtin.systemd:
+    name: amazon-cloudwatch-agent
+    enabled: true

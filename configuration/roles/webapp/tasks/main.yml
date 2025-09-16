@@ -1,0 +1,47 @@
+---
+
+- name: Create app directory
+  ansible.builtin.file:
+    path: '/var/www/app'
+    state: directory
+    owner: 'ubuntu'
+    group: 'ubuntu'
+    mode: '0755'
+
+- name: Upload release artifact and extract
+  unarchive:
+    src: '{{ artifact_src }}'
+    dest: '/var/www/app'
+    owner: 'ubuntu'
+    group: 'ubuntu'
+    mode: '0755'
+
+- name: Ensure production deps are installed (npm ci --omit=dev)
+  ansible.builtin.command: npm ci --omit=dev
+  args:
+    chdir: '/var/www/app'
+  become_user: 'ubuntu'
+
+- name: Detect if PM2 app is already registered
+  become_user: 'ubuntu'
+  ansible.builtin.command: pm2 describe notifications
+  register: pm2_describe
+  changed_when: false
+  failed_when: false
+
+- name: Start app with PM2 (first time only)
+  become_user: 'ubuntu'
+  ansible.builtin.command: pm2 start /var/www/app/ecosystem.config.js
+  when: pm2_describe.rc != 0
+  register: pm2_start
+
+- name: Start app with PM2 (restart apps)
+  become_user: 'ubuntu'
+  ansible.builtin.command: pm2 restart /var/www/app/ecosystem.config.js
+  when: pm2_describe.rc == 0
+
+- name: Save PM2 process list (persist across reboot)
+  become_user: 'ubuntu'
+  command: pm2 save
+  changed_when: false
+  when: pm2_start is changed
